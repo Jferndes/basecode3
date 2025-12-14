@@ -58,8 +58,65 @@ class Game:
         self.serpent = [nextStep]+self.serpent
 
     def getFeatures(self):
-        features = numpy.zeros(8)
         #TODO
+        features = numpy.zeros(8)
+    
+        #position de la tête du serpent
+        tete_x, tete_y = self.serpent[0]
+        
+        #obstacle au dessus (y-1)
+        if tete_y == 0:  # Mur en haut
+            features[0] = 1
+        elif self.grille[tete_x][tete_y - 1] == 1:  # serpent au dessus
+            features[0] = 1
+        
+        #obstacle en dessous (y+1)
+        if tete_y == self.hauteur - 1:  #mur en bas
+            features[1] = 1
+        elif self.grille[tete_x][tete_y + 1] == 1:  # serpent en dessous
+            features[1] = 1
+        
+        #obstacle à gauche (x-1)
+        if tete_x == 0:  # Mur à gauche
+            features[2] = 1
+        elif self.grille[tete_x - 1][tete_y] == 1:  # serpent à gauche
+            features[2] = 1
+        
+        #obstacle à droite (x+1)
+        if tete_x == self.largeur - 1:  # Mur à droite
+            features[3] = 1
+        elif self.grille[tete_x + 1][tete_y] == 1:  # serpent à droite
+            features[3] = 1
+        
+        #position fruit vertical
+        fruit_x, fruit_y = self.fruit
+        if fruit_y < tete_y: # Fruit au dessus
+            features[4] = 1   
+        elif fruit_y > tete_y:  # Fruit en dessous
+            features[4] = -1 
+        else:  # Même ligne
+            features[4] = 0  
+        
+        #position fruit horizontal
+        if fruit_x > tete_x: # Fruit à droite
+            features[5] = 1   
+        elif fruit_x < tete_x: # Fruit à gauche
+            features[5] = -1  
+        else: # Même colonne
+            features[5] = 0   
+        
+        #direction actuelle du serpent
+        features[6] = self.direction
+        
+        #distance au bord dans la direction actuelle
+        if self.direction == 0:  # Haut
+            features[7] = tete_y
+        elif self.direction == 1:  # Bas
+            features[7] = self.hauteur - 1 - tete_y
+        elif self.direction == 2:  # Gauche
+            features[7] = tete_x
+        elif self.direction == 3:  # Droite
+            features[7] = self.largeur - 1 - tete_x
             
         return features
     

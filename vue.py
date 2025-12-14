@@ -1,6 +1,7 @@
 
 import pygame
 import os
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 
 #L'interface graphique, rien n'a complété ici
 class SnakeVue:
